@@ -228,3 +228,29 @@ Key Agile Methodologies:
   - In Progress
   - Testing
   - Production
+
+
+
+
+
+Scrum vs Kanban:
+
+                                            Scrum                                              Kanban
+                            --------------------------------------------        -------------------------------------------
+Cadence				Fixed-length sprints					No fixed sprints
+Flow of Work			Organized in time-boxes					Continuous flow
+Roles				Defined roles						Flexible roles
+Planning			Sprint planning is required				Continuous planning
+
+
+
+** Many teams blend both called Scrumban
+
+
+
+
+Sprint Lifecycle:
+-> Sprint Planning: review stories, define test scopes
+-> Develop & Test: test features as soon as ready
+-> Sprint Review: verify and demo the working feature
+-> Retrospective: share lesson to improve QA flow
