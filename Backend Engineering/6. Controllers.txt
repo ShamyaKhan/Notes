@@ -47,6 +47,35 @@ How controller layer controls the data flow:
 Middleware:
 -> the moment operating system forwards the request to the entry point of the server, from that moment on we have different
    functions in between until the response is sent back to client
--> these functions are executed somewhere in the middle boundaries of different execution contexts
+-> these functions are supposed to execute somewhere in the middle boundaries of different execution contexts
+-> by default, a middleware receives three parameters: req, res, next from the language runtime
+-> next is a function that passes the execution from one middleware to next processing context
+-> it send back response to the client from this point where the request may not have reached routing or handler
+-> we use it so we can do some common logic in our API request lifecycle to reduce code duplication
+-> the order of the middlewares is vert important because our request will be processed in that order
+
+
+Example of Middelwares:
+-> Security: CORS, security headers, authentication, rate limit
+-> Logging and Monitoring: log some information so that it's easier to debug and audit
+-> Global Error Handling: it gets the error no matter at which level the error occurred and it can find out
+   if its a client error or server error and depending on that it can send a properly structured error message
+   usually we keep this middleware at last
+-> Compression: useful when we have a very large response e.g. Gzip
+-> Data Parsing: the process of serialization and deserialization, binding of data
+
+
+
+
+Request Context:
+-> some kind of storage or state that is scoped for a particular request
+-> this storage or state is accessible across the middleware and handler environments
+-> usually key-value pairs
+-> a middleware can set some value in the context and that value will be accessible in all subsequent environments
+-> we use is so that our system does not get closely coupled
+-> also used to send cancellation/abort signals, deadlines to the downstream external services so that the service
+   does not hang up perpetually
+
+
 
 *** you should make all your query parameters optional in your API
