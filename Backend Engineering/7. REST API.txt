@@ -1,0 +1,97 @@
+Why is it called REST API?
+-> Representational means that resources on the web are represented in a specific format e.g. JSON, XML, HTML
+-> JSON for server-server, HTML for server-client
+-> same resource can have different representation based on client's needs
+-> State refers to the current condition or attributes of a particular resource
+-> each resource has a state that can be transferred between client and server
+-> the state is driven by resource representation
+-> Transfer indicates the movement of the resource representations between client and server
+-> REST describes an architectural style where resources are represented in different formats
+
+
+
+https://sriniously.xyz/blog/zist?q=something#header
+-> scheme http://
+-> domain sriniously.xyz 
+-> resource or path /blog/zist
+-> / represents hierarchical relationship between resources
+-> query parameters ?q=something
+-> fragments #header
+
+
+
+
+https://api/example.com/v1/books
+-> resources in the path segment of your url should be in plural form
+-> slug means some name or property of the resource that should be human readable
+-> you should not use space or underscore, rather use hyphen
+
+
+
+Idempotency:
+-> no matter how many times client makes the same request, the result of that request remains same
+-> methods that do not cause a different side effect with each request in the server (GET, PUT, PATCH, DELETE)
+-> POST method is called open-ended if there is a scenario where you cannot put an action in any of the existing method,
+   you can put that in POST method (non crud operation)
+-> it is known as custom action
+-> for example, sending emails
+
+
+
+Creating an API:
+-> the first thing is to design an interface for the API
+-> it should be intuitive, delightful and follow most of the standards to eliminate confusions or assumptions
+-> start from your UI design interface or wireframe to understand how the end users will interact with your API
+-> how the first level of consumption are related to the last/low level of consumption (database)
+-> once you have a clarity on how users are related to your data, that's an excellent point to start
+-> first important concept is resources
+-> resources are any nouns that you can identity from your wireframes or clients
+-> then you jump into database schema
+-> next find out what actions a client needs to perform on your server
+-> then get to your api interface design
+
+
+
+
+Organization {				  Project {			       Task {
+   id: string;			             id: string;		          title: string;
+   name: string;			     name: string;			  projectId: string;
+   status: "artive" | "archived"	     organizationId: string;	          status: "pending" | "in-progress" | "completed";
+   description?: string;		     description?: string;		  priority: "low" | "medium" | "high"
+   createdAt: string;			     createdAt: string;		 	  assignedTo?: string;
+   updatedAt: string;			     updatedAt: string;			  assignedAt?: string;
+										  description?: string;
+										  createdAt: string;
+										  updatedAt: string;
+}					  }				       }
+  
+
+
+
+
+
+Pagination:
+-> in the initial call, you return some portion of data, usually sorted by some parameter
+-> used in server to limit when we fetch a list of resources to return a portion of the resource
+-> it makes serialization and deserialization easier since they are resource heavy task
+-> without pagination, it can introduce delay and performance impact
+-> client or frontend perform will also have perceived delay 
+
+
+
+GET Request: http://localhost:3000/organizations?limit=2&page=1&sortBy=name&sortOrder=asc&status=active&name=org
+{
+   "data": [
+      {
+	  "id": "abc123",
+	  "createdAt": "",
+  	  "name": "org1",
+ 	  "status": "active",\
+          "description": "some description"
+      }
+   ],
+   "total": 1,
+   "page": 1,
+   "totalPages": 10
+}
+   
