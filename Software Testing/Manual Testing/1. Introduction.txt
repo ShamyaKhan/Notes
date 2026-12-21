@@ -1,0 +1,45 @@
+Software:
+-> a collection of computer programs that help us to perform a task
+-> system software - device drivers, os, servers, utilities
+-> programming software - compilers, debuggers, interpreters
+-> application software - web apps, mobile apps, desktop apps
+
+
+Software Testing:
+-> a part of the software development process
+-> an activity to detect and identify the defects in software
+-> objective is to release a quality product to the client
+
+
+Software Quality:
+-> based on certain parameters
+-> bug free
+-> delivered on time
+-> within budget
+-> meets requirements
+-> maintainable
+-> customer justification
+
+
+Project: 
+-> the software is developed for specific customer based on the requirements
+-> mostly done by service based company
+
+Product: 
+-> the software is developed for multiple customers based on market requirements
+-> mostly done by product based company
+
+
+Error, Bug & Failure:
+-> error is a human mistake or incorrect human action. development environment
+-> bug/defect is deviation from expected behavior. testing environment
+-> failure is some aspect or feature of the application is not working. deviation 
+   identified by the end user in production environment
+
+
+Why the software has bugs?
+-> miscommunication between developers and testers
+-> software complexity - very big project with many modules, testers, developers
+-> programming errors - running but output is nor correct
+-> changing requirements 
+-> lack of skilled testers - missing the bugs. their job is to break the software

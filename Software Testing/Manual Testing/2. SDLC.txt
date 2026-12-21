@@ -1,0 +1,139 @@
+SDLC:
+-> Software Development Life Cycle
+-> a process used by industry to design, develop and test softwares
+-> 3 pillars - people, process, product
+-> it is related to the process
+-> 5 phases
+-> Requirement analysis
+-> Design
+-> Development
+-> Testing
+-> Maintenance
+
+
+
+Waterfall Model:
+-> Requirement analysis - business people like project manager or product manager communicates with the client 
+   and collect requirements. They prepare SRS (Software Requirement Specification) document
+-> System design - High level design and Low level design. Designers will prepare design document
+-> Implementation - developers will implement/develop the software
+-> Testing - testers will test the software
+-> Deployment - deploy the software in customer environment
+-> Maintenance
+
+*** Each phase depends on previous phase
+
+Advantages of Waterfall Model:
+-> Quality of the product is good - every phase has detailed documentation
+-> Since requirement changes are not allowed, chances of finding bugs are less
+-> Initial investment in less, since testers are hired later
+-> Preferred for small projects where requirements are freeze 
+
+Disadvantages of Waterfall Model:
+-> Requirement changes are not allowed
+-> If there is defect in requirement, that will be continued in later phases
+-> Total investment is more as time taking for rework on defect is time-consuming, leading to high investment
+-> Testing will start only after coding
+
+
+
+Spiral Model:
+-> Planning - requirement analysis
+-> Risk Analysis - prototype/design
+-> Engineering and execution - development and testing
+-> Evaluation - testing, customer evaluation
+-> After these phases, one version of the software is delivered to the customer
+-> Then, customer gives more requirements
+-> Go through the same cycle and release another version/module on top of existing version
+-> It is iterative model
+-> Follow this model whenever there is dependency on the modules
+-> Suitable for products as market requirements change very often
+-> Also known as version control model
+
+*** Module: a component/feature of the software
+
+Advantages of Spiral Model:
+-> Testing is done in every cycle, before going to the next cycle
+-> Customer will get to use software for every module
+-> Requirement changes are allowed after every cycle before going to next cycle
+
+Disadvantages of Spiral Model:
+-> Requirement changes are not allowed in between the cycles
+-> Every cycle of spiral model looks like waterfall model
+-> There is no testing in requirement and design phase
+
+
+
+
+Prototype Model:
+-> Collect Initial Requirements
+-> Build Prototype and show it to customer
+-> If satisfied, then start Design, Coding, Testing 
+-> Every phase, customer will give inputs
+-> Comes between waterfall and spiral
+-> Can accommodate changes in development phase
+-> There is no iteration
+
+
+
+
+
+V Model:
+
+              Phase			 		Activity                                  			 People
+----------------------------		---------------------------------------------    		  ----------------------------------
+   1. Requirement Analysis   	              BRS / CRS / URS  (Review)	                		          Business Unit
+   2. System Design                                   SRS   (Review)                          		          Product Manager
+   3. High-Level Design                   Overall Architecture, Main Modules (Review)            	          Designers      
+   4. Low-Level Design                    Detailed Module Logic  (Review)                       	          Designers
+   5. Coding                                     Develop Software                                 		  Developers                                  
+   6. Unit Testing                         Test Individual Class/Module  (White Box)                     	  Developers                            
+   7. Integration Testing                Test interaction between modules  (White Box)                            Developers
+   8. System Testing                    Test complete application against requirements (Black Box)               Testers, QA Engineers
+   9. User Acceptance Testing          Verify the application meets business/user expectations (Black Box)       Testers, QA Engineers
+
+
+
+Advantages of V Model: Testing is involved in every phase
+Disadvantages of V Model: Initial investment and documentation is more
+
+
+
+
+
+Static Testing: testing the project related documents
+-> Review:
+  - conducted on documents to ensure correctness and completeness
+  - design reviews
+  - code reviews
+  - test plan reviews
+  - test cases reviews
+-> Walkthrough:
+  - informal review
+  - authors read documents or code and discuss with peers
+  - it is not pre-planned and can be done whenever required
+  - does not have minutes of the meet
+-> Inspection
+  - most formal review type
+  - at least 3-8 people will sit reader (author), writer (note down the questions and clarifications), moderator (anchor/organizer)
+  - proper schedule will be intimated via email to the concerned developer/tester
+
+
+
+Dynamic Testing: 
+-> testing the actual software
+-> they will refer to the respective documents that were created previously
+-> Unit Testing, Integration Testing, System Testing, User Acceptance Testing
+
+
+Verification:
+-> checks whether we are building the right product
+-> focuses on documentation
+-> typically involves review, walkthrough, specification
+
+
+Validation:
+-> checks whether we are building the product right
+-> takes place after verifications are complete
+-> focuses on software
+-> typically involves unit testing, integration testing, user acceptance testing
