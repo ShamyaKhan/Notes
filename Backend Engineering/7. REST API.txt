@@ -79,7 +79,7 @@ Pagination:
 
 
 
-GET Request: http://localhost:3000/organizations?limit=2&page=1&sortBy=name&sortOrder=asc&status=active&name=org
+GET http://localhost:3000/organizations?limit=2&page=1&sortBy=name&sortOrder=asc&status=active&name=org
 {
    "data": [
       {
@@ -94,4 +94,28 @@ GET Request: http://localhost:3000/organizations?limit=2&page=1&sortBy=name&sort
    "page": 1,
    "totalPages": 10
 }
-   
+
+
+
+
+Custom Action:
+-> we want to archive an organization
+-> it may look like a patch request to update the status field
+-> when an organization is archived, a lot of operations have to be performed
+-> maybe all projects under that organization have to removed, users will be sent notifications/emails
+-> POST http://localhost:3000/organizations/2yrvxs4hn/archive
+-> we want to clone a project
+-> all the values of that project will be cloned and a new project with different id will be created
+-> other operations might be executed on the server which we don't know about
+-> such as cloning the tasks under that project and sending emails to the project owner
+-> that's why we should not simulate a cloning operation using create project API
+-> POST http://localhost:3000/projects/m43x2q5gv/clone
+
+
+
+
+Things to Provide When Creating an API:
+-> interactive documentation
+-> make it intuitive and consistent
+-> provide sane defaults
+-> avoid abbreviation 
