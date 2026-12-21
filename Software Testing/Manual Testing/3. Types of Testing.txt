@@ -1,0 +1,83 @@
+Quality Assurance:
+-> process related
+-> high-level management people
+-> make sure everyone is following the process properly
+-> involved in every phase of SDLC
+-> focuses on building in quality
+-> for preventing defects
+-> process oriented
+-> for entire life cycle
+
+
+Quality Control:
+-> actual testing of the software
+-> people related (testers)
+-> involved only during testing
+-> focuses on testing for quality
+-> for detecting defects
+-> product oriented
+-> for testing part in SDLC
+
+
+Quality Engineering:
+-> write code for automation testing
+-> a team that contains automation testers
+-> also come under QC
+
+
+
+
+Levels of Software Testing:
+(I) Unit Testing: 
+  - testing a small module/component of the software
+  - white box testing
+  - conducted by developers during coding phase
+  - basis path testing, control structure testing, conditional coverage, loops coverage, mutation testing
+(II) Integration Testing:
+  - combining multiple modules/components, check the data flow or communication between them
+  - performed between two or more modules
+  - white box testing
+  - at coding level, developers perform this testing
+  - at application level, testers will perform this using UI 
+(III) System Testing:
+  - test overall functionality of the application
+  - each and every requirement is working or not
+(IV) User Acceptance Testing:
+  - at last level, testers along with users test the acceptance
+
+
+
+Types of Integration Testing:
+-> Incremental: incrementally adding the modules and testing data flow between them
+  - Top-Down: ensure the module added is the child of the previous module
+  - Bottom-Up: ensure the module added is the parent of the previous module
+  - Sandwich/Hybrid: combination of top-down and bottom-up approach 
+-> Non-Incremental: 
+  - integrate/combine all modules at once and test the data flow
+  - we might miss data flow between some modules
+  - if we find any defect we cannot understand the root cause 
+
+
+
+
+
+System Testing:
+-> testing overall functionality of the application with respect to the client requirements
+-> black box testing
+-> conducted by testing team
+-> start after the completion of components and integration testing
+-> before conducting, we should know the customer requirements
+-> focuses on:
+  - User Interface Testing (GUI)
+  - functional testing
+  - non-functional testing
+  - usability testing
+
+
+
+
+User Acceptance Testing:
+-> conducted by users or customers who will use the software
+-> they will verify if the software meet the requirements 
+-> alpha testing: users will test in development environment where the software was developed
+-> beta testing: users will install the software in their environment and do the testing
