@@ -1,0 +1,108 @@
+System Testing:
+-> test overall functionalities of the applications with respect to customer requirements
+-> will be conducted after the completion of integration testing
+-> need to set up a separate testing environment where hardware and software requirements will be replicated
+-> GUI testing, usability testing, functional testing, non-functional testing
+
+
+
+GUI Testing:
+-> process of testing the user interface of an application
+-> focuses on the frontend/UI part
+-> includes all elements such as menus, checkboxes, buttons, colors, fonts, sizes, icons, contents, images
+
+
+GUI Testing Checklist: 
+-> prepare in an excel sheet
+-> refer to the design documents that contains wireframes (dummy screens)
+-> size, position, height, width of the elements
+-> error messages that are being displayed
+-> different sections of the screen
+-> whether the font is readable or not
+-> screen in different resolutions with the help of zooming in and out (elements should not overlap)
+-> alignments of the texts and other elements like icons, buttons are in proper place or not
+-> colors of the fonts
+-> whether the image has good clarity or not
+-> alignments of the images
+-> spelling
+-> the user must not get frustrated while using the system interface
+-> whether the interface is attractive or not
+-> scrollbars according to the size of the page if any
+-> disabled fields if any
+-> size of the images
+-> whether the headings are properly aligned or not
+-> color of the hyperlink
+-> UI elements like button, textbox, text area, checkbox, radio button, dropdown, link etc
+
+
+
+
+Usability Testing:
+-> easiness of the application
+-> validates whether the application provides context sensitive help or not
+-> how easily the end users are able to understand and operate the application
+-> focuses on help menu or user manuals
+-> each and every step should be mentioned in the document and easily understood by users
+
+
+
+Functional Testing:
+-> behavior of the application
+-> talks about how your features should work
+-> types:
+  - Object Properties Testing
+  - Database Testing
+  - Error Handling
+  - Calculations/Manipulations Testing
+  - Links Existence and Links Execution
+  - Cookies and Sessions
+
+
+Object Properties Testing:
+-> every html element on the page is an object
+-> every object should have certain properties
+-> check if the properties are present or not in the objects
+
+
+Database Testing:
+-> initially focuses on DML operation (Data Manipulation Language)
+-> if the CRUD operations are working correctly from UI or not (blackbox testing)
+-> in the backend side, we log into database and write queries to check data (whitebox testing)
+-> the communication between UI and database is working or not
+-> also called grey box testing
+-> includes table level validation such as rows, columns, data types, relationship between tables (normalization),
+   functions, procedures, triggers, views, indexes, cursors
+
+
+Error Handling:
+-> verifies error messages while performing incorrect actions
+-> error messages should be simple, understandable 
+-> user should be able to rectify his mistake
+
+
+
+Calculations Testing:
+-> verify the calculations involved in the application
+-> test with both valid and invalid data
+
+
+Links Existence and Links Execution:
+-> applicable only to web applications
+-> where exactly the links are placed
+-> whether clicking on the link navigates to correct page
+-> 3 types 
+  - internal: navigate to a different section of the same page 
+  - external: navigate to a different page  
+  - broken: do not navigate to anywhere
+
+
+Cookies Testing:
+-> applicable only to web applications
+-> cookies are temporary files created by browser while you browse through internet 
+-> browser is saving the cookie or not for the application
+
+
+Session Testing:
+-> created on the server as security mechanism
+-> when you log into the application, a time slot or session starts
+-> if you remain inactive for a certain amount of time, the session expires
