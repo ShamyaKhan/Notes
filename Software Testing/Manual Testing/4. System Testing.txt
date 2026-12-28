@@ -106,3 +106,71 @@ Session Testing:
 -> created on the server as security mechanism
 -> when you log into the application, a time slot or session starts
 -> if you remain inactive for a certain amount of time, the session expires
+
+
+
+Non-Functional Testing:
+-> once the functionality is stable, we do non-functional testing
+-> focuses on performance, load it can take, security, expectation of the users
+-> types:
+  - Performance Testing: Load Testing, Stress Testing, Volume Testing
+  - Security Testing
+  - Recovery Testing
+  - Compatibility Testing
+  - Configuration Testing
+  - Installation Testing
+  - Sanitation/Garbage Testing
+
+
+
+Performance Testing:
+-> speed of the application 
+-> Load Testing:
+  - slowly increase the number of users and check the speed/stability
+  - where the application breaks, that is the benchmark
+  - metrics involved such as response time, throughput, process time
+-> Stress Testing:
+  - suddenly increase/decrease the load and check the speed/stability
+-> Volume Testing:
+  - how much data the application can handle
+
+
+
+Security Testing:
+-> how secure is the application
+-> focuses on authentication and authorization or access control
+-> authentication: a user is valid or not
+-> authorization: verify the permissions of the valid user
+
+
+Recovery Testing:
+-> whether the application can recover data or not
+-> if the application can go back to normal state from abnormal state
+
+
+Compatibility Testing:
+-> application should be compatible with different environments 
+-> Forward Compatibility
+-> Backward Compatibility
+-> Hardware Compatibility (Configuration Testing)
+
+
+Installation Testing:
+-> test the installation process
+-> if screens the clear to understand and how screens are navigating
+-> check the uninstallation process
+
+
+Sanitation/Garbage Testing:
+-> if there are some extra features other than the requirements, that will be considered bugs
+-> remove unwanted stuff
+
+
+
+
+                    Functional Testing                    vs                Non-Functional Testing
+-------------------------------------------------------         --------------------------------------------------
+Validates functionality of the software				  Verifies the performance, security, reliability 
+Describes what software does 					  Describes how software works
+Concentrates on user requirements				  Concentrates on user expectations
+Takes place before non-functional testing			  performed after functional testing
