@@ -1,0 +1,127 @@
+What is Database?
+-> a way to persist information across different sessions
+-> stores data in a way that it survives even after the program that created it has been stopped
+-> from backend perspective, it means disk-based storage such as HDD/SSD
+-> we need more space or capacity compared to speed
+
+
+
+Why not store in a text file?
+-> Parsing: you have to write code to parse text to retrieve data which is slow and error-prone
+-> No structure: there is no structure or format that makes it impossible to enforce rule
+-> Concurrency: manage the interaction when two or more persons try to modify the same record
+
+
+
+DBMS:
+-> Software that efficiently provide CRUD operations to the clients
+-> Responsibilities: organization, access, integrity, security
+-> Relational Database:
+  - data is organized in tables, rows, columns
+  - pre-defined schema: columns and their data types, relationship between tables are defined
+  - data integrity: data will always be in a consistent state
+  - uses SQL
+  - use case: CRM (Customer Relationship Management) software
+-> Non-Relational Database:
+  - does not enforce any schema, very flexible
+  - a table is called collection and a row is called document
+  - each document can follow a different data structure
+  - since they lack constraints and relationships, its easier to introduce inconsistency
+  - use case: CMS (Content Management System) software
+
+
+Why PostgreSQL?
+-> open source
+-> SQL compliant
+-> very extensible 
+-> reliability and scalability
+-> excellent JSON support
+
+
+
+# If accuracy is crucial, go with DECIMAL or NUMERIC data type as floating point representation can have
+  different values across different systems because of the way they are stored and processed
+# floating points are faster when it comes to calculations
+# in case of string, go with TEXT data type
+# JSONB data type: postgres will serialize in into native format for efficiency purpose
+# PRIMARY KEY implicitly has two properties: NOT NULL, UNIQUE
+# by default, all fields in postgres can have null values, that's why we should specify NOT NULL
+# Referential Integrity: ON DELETE CASCADE/RESTRICT/SET NULL/SET DEFAULT
+# Linking table: created automatically to maintain many-to-many relationship
+
+
+
+Migration:
+-> db/migrations
+-> 1.sql, 2.sql, .... files containing sql statements
+-> when entered migration command, CLI tools go through these files sequentially and executes sql queries on the database
+-> two types: up migration, down migration 
+-> up migration: you make whatever change you want with proper SQL syntax, then the CLI tool divides the SQL file
+   into two parts - one for up migration, one for down migration
+-> down migration: whatever change you made in up migration, you have to revert all those changes in down migration so that
+   if something goes wrong, you can roll back to the previous version of database
+-> advantages:
+  - keeps track of database changes or current status of database
+  - applies migration from the latest/current version
+  - rollback
+
+
+Seeding:
+-> put some test data into database for testing purpose in development environment
+-> write some script and create a migration file to test data
+
+
+Indexing:
+-> database stores data somewhere in the disk efficiently in a complex way
+-> when we send a query, database scans for data in sequential manner
+-> we can index a field of a table
+-> for that field, database creates a lookup table that stores the corresponding location of the row
+-> now when gets a query, database refers to the index
+-> typically we want to index the created_at field as we mostly sort by time
+-> we also want to decide which in which order to index - ascending, descending or both
+-> the frequency of using WHERE and JOIN clause and sort criteria can be used to decide indexing
+-> PRIMARY KEY column is by default indexed by the database
+
+
+Trigger:
+-> updates the updated_at field every time we update a row
+
+
+# send user and user_profile (two different tables) data in the same api call
+-> SELECT u.*, to_jsonb(up.*) AS profile FROM users u LEFT JOIN user_profiles up ON u.id = up.user_id 
+   ORDER BY u.created_at DESC;
+
+
+# fetch a single user
+-> SELECT u.*, to_jsonb(up.*) AS profile FROM users u LEFT JOIN user_profiles up ON u.id = up.user_id 
+   WHERE u.id = :userId ORDER BY u.created_at DESC;
+
+
+# filtering
+-> SELECT u.*, to_jsonb(up.*) AS profile FROM users u LEFT JOIN user_profiles up ON u.id = up.user_id 
+   WHERE u.full_name ILIKE :letter || '%' ORDER BY u.created_at DESC;
+
+
+# sorting
+-> SELECT u.*, to_jsonb(up.*) AS profile FROM users u LEFT JOIN user_profiles up ON u.id = up.user_id 
+   WHERE u.full_name ILIKE :letter || '%' ORDER BY :sortBy :sortOder;
+
+
+# pagination
+-> SELECT u.*, to_jsonb(up.*) AS profile FROM users u LEFT JOIN user_profiles up ON u.id = up.user_id 
+   WHERE u.full_name ILILKE :letter || '%' ORDER BY :sortBy :sortOrder OFFSET :page LIMIT :limit;
+
+
+# create a user
+-> INSERT INTO users (email, full_name, password_hash) VALUES (:email, :fullName, :passwordHash) RETURNING *;
+
+
+# update a user
+-> UPDATE user_profiles SET bio = :bio, phone = :phone WHERE user_id = :userId RETURNING *;
+
+dbmate commads:
+-> dbmate --version
+-> dbmate new create_users_table
+-> dbmate up
+-> dbmate new seed_data
+-> dbmate up
