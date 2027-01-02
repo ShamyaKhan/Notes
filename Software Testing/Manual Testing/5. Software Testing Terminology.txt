@@ -1,0 +1,123 @@
+Regression Testing:
+-> testing conducted on modified build to make sure there will not be impact on existing functionality 
+   because of changes like adding/deleting/modifying features
+-> when an application has multiple modules and we find defect in one of the modules
+-> developers fix the issue and release a new build
+-> the changes made in the new build should not affect other modules 
+-> testers will verify the fixes and modifications and see if impacts other dependent modules
+-> Unit Regression Testing:
+  - testing only the changes/modifications done by developers
+-> Regional Regression Testing:
+  - testing the modified module along with the impacted modules
+  - impact analysis meeting conducts to identify impacted modules with QA and Dev
+-> Full Regression Testing:
+  - testing the main feature and remaining part of the application
+  - ex: dev has done changes in many modules, instead of identifying impacted modules, 
+    we perform one round of full regression
+
+
+
+
+Re-Testing:
+-> when developer fixes a bug, tester will test the bug fix (verify)
+-> if the bug is fixed, tester closes it, otherwise reopens and send it to developers
+-> to ensure that defects that were reported in the previous build are fixed and not present in the current build
+-> execute the same test case again
+
+
+
+# Smoke Testing and Sanity Testing come into picture after build release
+# if these two are successful, then we will accept the build from developers
+# then we will continue with the rest of testing lifecycle
+
+
+
+Smoke Testing:
+-> done to make sure the build we received from the development team is testable/stable
+-> basic testing or build verification testing
+-> first verify if the build is complete and if any files are missing in installer
+-> performed by both developers and testers
+-> checks if the build is properly installed in the environment and stable
+-> if navigation and other basic features working correctly
+-> done on initial builds and every time a new build releases
+
+
+
+Sanity Testing:
+-> done during the release phase to check for the main functionalities of application without going deeper
+-> performed by testers alone
+-> build is relatively stable
+-> done on stable builds
+-> part of regression testing
+-> planned when there is not enough time to do in-depth testing
+
+
+
+Exploratory Testing:
+-> we have to explore the application, understand it completely and test it
+-> identify all possible scenarios, document it and use it for testing
+-> we do this testing when application is ready but there are no requirements
+-> done by test engineers
+-> testers do not know application functionality
+-> random, informal, no plan
+-> intention is to learn or explore the functionalities
+-> application which is new to the tester
+-> drawbacks:
+  - misunderstand a feature as bug or a bug as feature since there are no requirements
+  - time consuming
+  - if there is any bug, you will never know it
+
+
+
+
+Adhoc Testing:
+-> testing application randomly without any test case or business requirement document
+-> an informal testing type with an aim to break the system 
+-> no plan
+-> tester should have the knowledge of the application
+-> an unplanned activity
+-> intention is to break the application or find out corner defects
+
+
+
+Monkey/Gorilla Testing:
+-> testing application randomly without any test case or business requirement document
+-> an informal testing type
+-> no plan
+-> tester does not have any knowledge of application
+-> suitable for gaming applications
+-> intention is to break the application or find out corner defects
+
+
+
+Positive Testing:
+-> testing the application with valid inputs
+-> whether an application behaves as expected with positive inputs
+
+
+Negative Testing:
+-> testing the application with invalid inputs
+-> whether an application behaves as expected with negative inputs
+
+
+
+End-To-End Testing:
+-> testing the overall functionalities of the system including data integration among all the modules
+-> touch every functionality in one flow
+
+
+
+Globalization or I18N Testing:
+-> performed to ensure the software can run in any cultural or local environment
+-> different aspects of the software are tested to ensure that it supports every language and different attributes
+-> tests different currency formats, mobile number formats, address formats
+-> ex: facebook supports many languages and it can be accessed by people from different countries. globalized product
+
+
+
+Localization Testing:
+-> performed to check the software for a specific geographical and cultural environment
+-> localized products only support the specific language and usable only in specific region
+-> tests the specific currency format, mobile number format, address format
+-> ex: Baidu.com supports only Chinese language and can be accessed by people from a few countries. localized product
+ 
