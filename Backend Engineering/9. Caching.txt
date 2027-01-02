@@ -1,0 +1,115 @@
+Caching:
+-> mechanism using which we decrease the amount of time end effort it takes to perform some work
+-> keeping a subset of some data depending on the usage, probability of next usage etc in a location
+   that is easier and faster to access
+-> comes into play in scenarios to avoid heavy computation and serving large amount of data
+
+
+
+# Machine Learning algorithm behind the decision of what subset of data to cache
+# Caching the content at edge servers so that you can access from the server closest in your region
+# PoP (Point of Presence) - collection of edge servers for a particular region
+
+
+
+Network Level Caching:
+-> CDN:
+  - cache content on servers that are geographically closer to the end users
+  - minimizes the amount of latency and computation of origin server
+  - CDN's DNS system routes the request to the nearest PoP
+  - load the resource with minimum amount of buffering
+  - whether the requested resource is present in the edge servers (cache hit) or not (cache miss)
+  - if cache miss, the edge server fetches the resource from origin server 
+  - if a new request comes after TTL (time to leave), edge server fetches resource from the origin server 
+-> DNS:
+  - minimize the latency in resolving DNS queries
+  - when you enter an url, browser sends a DNS query to recursive resolver
+  - this resolver is typically provided by ISP or third party DNS provider
+  - firstly the recursive resolver checks the local storage to see if it already has that particular IP cached
+  - if cache hit, it immediately returns the result (IP address)
+  - if cache miss, it sends the query to other resolvers
+  - querying the root servers - they have the IP address of top level domains (.com, .co, .in, ...)
+  - if the requested query has .com, it sends the reference of .com top level server
+  - if TLD does not have the IP address, it sends the address of authoritative name server
+  - from there it sends the IP address 
+  - most operating systems maintain some kind of local cache for DNS
+  - when a user requests for a domain, the OS checks its local cache first
+  - next in the hierarchy is browser
+  - most browsers maintain their own DNS cache
+  - if the browser has the IP address in its cache, it immediately returns the result
+  - then in the hierarchy is recursive resolver, they also maintain their own cache
+  - the authoritative name servers also have their own cache
+
+
+
+
+Hardware Level Caching:
+-> predictive algorithms of the processing unit put arrays in the cache (L1, L2) 
+-> that's why accessing elements in an array is very fast
+-> major caching technologies like Redis, MemCache are called in-memory databases because they 
+   store key-value pair in main memory
+
+
+
+Software Based Caching
+
+
+
+Caching Strategies:
+-> Lazy Caching (Cache Aside):
+  - when a client requests for a resource, it checks if its already cached
+  - if not, it fetches from another server, caches it and then sends it to the client
+  - next time any other requests the same resource, it sends the cached one
+  - you don't proactively cache by predicting client interactions
+-> Write Through:
+  - everytime there is a POST/PATCH/PUT call where you change some resource in the database
+  - in the API call, same execution flow, you also make the change in your cache
+  - it makes all your write operations bring more overhead
+  - the advantage is your cache always has the latest data
+
+
+
+Eviction Policy:
+-> when you have a cache that uses main memory at some point you will run out of memory
+-> then you have to delete data from your cache
+-> you decide how you will get rid of the old data
+-> No Eviction:
+  - you do not configure any eviction policy
+  - next time you try to insert data in the cache, you get an error that the memory is full
+-> LRU:
+  - checks which data is least recently used
+  - deletes that data
+-> LFU:
+  - checks which data is least frequently used
+  - deletes that data
+-> TTL:
+  - configure time to leave for the keys
+  - delete the key that has lowest TTL or expires soon
+
+
+
+Use Cases:
+-> Database query caching: 
+  - computationally expensive/intensive operation for a large database 
+  - the api that calls this query is hit frequently
+  - with some TTL, you can cache the result
+  - cache product details for an ecommerce application
+  - cache user profile data for a social media platform
+  - read-heavy operations where write is very infrequent
+-> Session:
+  - after a successful authentication, a session token is generated and stored in an in-memory database ideally
+  - every time user makes an api call, we have to fetch that session information from database unless cached
+  - that's why we store session tokens in in-memory databases
+-> API Caching:
+  - when you make use of external API in your application
+  - every time the frontend makes a request to your API, if you do not cache the api response,
+    you also make a request to the external api 
+  - if you have a lot of users who make multiple api calls, you also end up making numerous api calls
+  - also external apis typically have rate-limits or pricing, you will quickly increase billing or hit rate limit
+  - you can use TTL to cache for some time
+-> Rate Limiting:
+  - implemented using in-memory caching
+  - they are typically configured as middleware and process the request before it reaches the controller
+  - it takes the header (X-Forwarded-For) that gives ip address of the user and checks it
+  - it stores the counter in in-memory database, otherwise it would have to make a database call for every request
+  - through caching, we minimize the latency of API and reduce database load
